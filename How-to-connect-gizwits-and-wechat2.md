@@ -11,7 +11,8 @@
 * 注册成为[机智云](http://www.gizwits.com)的开发者，依照[步骤](https://github.com/smartfoosball/foosball-mcu/wiki/How-To-Build-Smart-FoosBall-with-GoKit#步骤)配置好gokit产品。
 * 安装[gservice_sdk_py](https://github.com/gizwits/gservice_sdk_py)
 * 使用机智云注册的gotki产品信息配置**gservice_sdk**的client，然后调用**retrieve_product_histroy_data**方法从机智云获取设备数据。
-* 根据**retrieve_product_histroy_data**返回的数据更新网站的进球数据, 代码：[参考class Command](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/management/commands/goals.py)APPID和PRODUCK_KEY的获取如下图：
+* 根据**retrieve_product_histroy_data**返回的数据更新网站的进球数据, 代码：[参考class Command](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/management/commands/goals.py)
+APPID和PRODUCK_KEY的获取如下图：
   ![app_id_pk](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/app_id_pkey.png)
   关键代码如下:
 
