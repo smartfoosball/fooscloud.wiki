@@ -17,16 +17,14 @@ APPID和PRODUCK_KEY的获取如下图：
   关键代码如下:
 
 ```
-    gsc = GServiceClient(settings.GW_APPID)
-    ts  = 0
-    d_team = {'red': 1, 'blue': 2}
-    d_position = {'red_van': 1, 'red_rear': 2, 'blue_van': 3, 'blue_rear': 4}
-    while True:
-        try:
-            game = Game.objects.filter(status=Game.Status.playing.value).first()
-            data = gsc.retrieve_product_histroy_data(
-                settings.PRODUCT_KEY, start_ts=ts, limit=10).json()['data']
-
+gsc = GServiceClient(settings.GW_APPID)
+ts  = 0
+d_team = {'red': 1, 'blue': 2}
+d_position = {'red_van': 1, 'red_rear': 2, 'blue_van': 3, 'blue_rear': 4}
+while True:
+    try:
+        game = Game.objects.filter(status=Game.Status.playing.value).first()
+        data = gsc.retrieve_product_histroy_data(settings.PRODUCT_KEY, start_ts=ts, limit=10).json()['data']
 ```
 
 #For [Wechat](http://weixin.qq.com/)
@@ -36,7 +34,7 @@ APPID和PRODUCK_KEY的获取如下图：
 * [requests 2.5.0](https://pypi.python.org/pypi/requests/2.5.0)
 
 ##步骤
-###编写wechat_echo代码, 参考class WechatEcho](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
+###编写wechat_echo代码, [参考class WechatEcho](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
 ```
 class WechatEcho(View):
 
@@ -110,7 +108,5 @@ def wechat_oauth2(request):
                       'lang': 'zh_CN'}
             resp = requests.get('https://api.weixin.qq.com/sns/userinfo', params=params)
             user = json.loads(resp.content)
-            
 ```
-
 2014-12-18
