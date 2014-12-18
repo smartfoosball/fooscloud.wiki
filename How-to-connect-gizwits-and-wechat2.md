@@ -73,9 +73,18 @@ class WechatEcho(View):
 ``` 
 ###启用服务器配置(测试坏境)
 * 登录[微信sanbox](http://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login), 扫描二维码并登陆。
-* **修改接口配置信息**如图。![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_api_url.png)
+* **修改接口配置信息**如图。在[urls.py]()增加
+```
+url(r'^wechat_echo$', csrf_exempt(views.WechatEcho.as_view()), name="wechat_echo")
+```
+![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_api_url.jpeg)
+
 ###使用OAUTH方式获取微信用户授权。
-* 登录[微信sanbox](http://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login), 扫描二维码并登陆。根据下图修改**OAuth网页端授权页面**:
+* 登录[微信sanbox](http://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login), 扫描二维码并登陆。在[urls.py]()下增加一条url设置
+```
+url(r'^wechat/oauth2$', views.wechat_oauth2, name="wechat_oauth2")
+```
+根据下图修改**OAuth网页端授权页面**:
     ![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth1.png)  
     ![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth2.png)
 * 依照微信文档[网页授权获取用户基本信息](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html),编写代码**用户同意授权**[class BaseWeixinView](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)
