@@ -16,20 +16,22 @@
   * 使用机智云注册的gotki产品信息配置**gservice_sdk**的client，然后调用**retrieve_product_histroy_data**方法从机智云获取设备数据。
 
 
-  * 根据**retrieve_product_histroy_data**返回的数据更新网站的进球数据, 代码：[参考class Command](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/management/commands/goals.py)关键代码如下:
-```
-gsc = GServiceClient(settings.GW_APPID)
-ts  = 0
-d_team = {'red': 1, 'blue': 2}
-d_position = {'red_van': 1, 'red_rear': 2, 'blue_van': 3, 'blue_rear': 4}
-while True:
-    try:
-        game = Game.objects.filter(status=Game.Status.playing.value).first()
-        data = gsc.retrieve_product_histroy_data(
-            settings.PRODUCT_KEY, start_ts=ts, limit=10).json()['data']
+  * 根据**retrieve_product_histroy_data**返回的数据更新网站的进球数据, 代码：[参考class Command](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/management/commands/goals.py)APPID和PRODUCK_KEY的获取如下图：
+  ![app_id_pk](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/app_id_pkey.png)
+  关键代码如下:
 
 ```
+    gsc = GServiceClient(settings.GW_APPID)
+    ts  = 0
+    d_team = {'red': 1, 'blue': 2}
+    d_position = {'red_van': 1, 'red_rear': 2, 'blue_van': 3, 'blue_rear': 4}
+    while True:
+        try:
+            game = Game.objects.filter(status=Game.Status.playing.value).first()
+            data = gsc.retrieve_product_histroy_data(
+                settings.PRODUCT_KEY, st
 
+```
 
 ###For [Wechat](http://weixin.qq.com/)
 ####依赖的安装包
@@ -74,17 +76,17 @@ class WechatEcho(View):
 
         reply = TextReply(content=u'你好，有任何问题请直接回复，我们会尽快处理。', message=msg)
         return HttpResponse(reply.render())
-```	
+``` 
 * 启用服务器配置(测试坏境)
-	* 登录[微信sanbox](http://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login), 扫描二维码并登陆。
-	* **修改接口配置信息**如图。![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_api_url.png)
+    * 登录[微信sanbox](http://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login), 扫描二维码并登陆。
+    * **修改接口配置信息**如图。![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_api_url.png)
 * 使用OAUTH方式获取微信用户授权。
-	* 登录[微信sanbox](http://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login), 扫描二维码并登陆。根据下图修改**OAuth网页端授权页面**:
-	![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth1.png)	
-	![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth2.png)
-	* 完成OAUTH相关
-		* 依照微信文档[网页授权获取用户基本信息](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html),编写代码**用户同意授权**[class BaseWeixinView](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)
-		* **拉取用户信息**[def wechat_oauth2](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
+    * 登录[微信sanbox](http://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login), 扫描二维码并登陆。根据下图修改**OAuth网页端授权页面**:
+    ![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth1.png)  
+    ![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth2.png)
+    * 完成OAUTH相关
+        * 依照微信文档[网页授权获取用户基本信息](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html),编写代码**用户同意授权**[class BaseWeixinView](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)
+        * **拉取用户信息**[def wechat_oauth2](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
 
 ```
 class BaseWeixinView(View):
