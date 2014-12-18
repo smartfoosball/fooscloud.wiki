@@ -36,7 +36,7 @@ while True:
 * [requests 2.5.0](https://pypi.python.org/pypi/requests/2.5.0)
 
 ##步骤
-###编写wechat_echo代码, [参考class WechatEcho](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
+###编写wechat_echo代码, [WechatEcho](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
 ```
 class WechatEcho(View):
 
