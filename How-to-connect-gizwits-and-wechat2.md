@@ -3,7 +3,7 @@
 
 #For [Gizwits](http://www.gizwits.com)
 ##依赖的安装包
-1. [gservice_sdk_py](https://github.com/gizwits/gservice_sdk_py)
+* [gservice_sdk_py](https://github.com/gizwits/gservice_sdk_py)
 
 ##步骤
 ###配置gokit。请参考[How To Build Smart FoosBall with GoKit](https://github.com/smartfoosball/foosball-mcu/wiki/How-To-Build-Smart-FoosBall-with-GoKit)
@@ -30,9 +30,9 @@
 
 #For [Wechat](http://weixin.qq.com/)
 ##依赖的安装包
-1. [wechatpy 0.7.2](https://pypi.python.org/pypi/wechatpy/0.7.2)
-2. [enum34 1.0.4](https://pypi.python.org/pypi/enum34/1.0.4)
-3. [requests 2.5.0](https://pypi.python.org/pypi/requests/2.5.0)
+* [wechatpy 0.7.2](https://pypi.python.org/pypi/wechatpy/0.7.2)
+* [enum34 1.0.4](https://pypi.python.org/pypi/enum34/1.0.4)
+* [requests 2.5.0](https://pypi.python.org/pypi/requests/2.5.0)
 
 ##步骤
 ###编写wechat_echo代码, 参考class WechatEcho](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
