@@ -18,17 +18,18 @@
 
   * 根据**retrieve_product_histroy_data**返回的数据更新网站的进球数据, 代码：[参考class Command](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/management/commands/goals.py)关键代码如下:
 ```
-        gsc = GServiceClient(settings.GW_APPID)
-        ts  = 0
-        d_team = {'red': 1, 'blue': 2}
-        d_position = {'red_van': 1, 'red_rear': 2, 'blue_van': 3, 'blue_rear': 4}
-        while True:
-            try:
-                game = Game.objects.filter(status=Game.Status.playing.value).first()
-                data = gsc.retrieve_product_histroy_data(
-                    settings.PRODUCT_KEY, start_ts=ts, limit=10).json()['data']
+gsc = GServiceClient(settings.GW_APPID)
+ts  = 0
+d_team = {'red': 1, 'blue': 2}
+d_position = {'red_van': 1, 'red_rear': 2, 'blue_van': 3, 'blue_rear': 4}
+while True:
+    try:
+        game = Game.objects.filter(status=Game.Status.playing.value).first()
+        data = gsc.retrieve_product_histroy_data(
+            settings.PRODUCT_KEY, start_ts=ts, limit=10).json()['data']
+
 ```
-===
+
 
 ###For [Wechat](http://weixin.qq.com/)
 ####依赖的安装包
@@ -84,6 +85,7 @@ class WechatEcho(View):
 	* 完成OAUTH相关
 		* 依照微信文档[网页授权获取用户基本信息](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html),编写代码**用户同意授权**[class BaseWeixinView](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)
 		* **拉取用户信息**[def wechat_oauth2](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
+
 ```
 class BaseWeixinView(View):
     def dispatch(self, *args, **kwargs):
@@ -93,7 +95,7 @@ class BaseWeixinView(View):
                         'http://' + self.request.get_host() + reverse("wechat_oauth2")})
             return redirect('https://open.weixin.qq.com/connect/oauth2/authorize?appid=%s&%s&response_type=code&scope=snsapi_userinfo&state=STATE#wechat_redirect' % (WX_APPID, redirect_uri))
         return super(BaseWeixinView, self).dispatch(*args, **kwargs)
-
+    
 def wechat_oauth2(request):
     code = request.GET.get('code')
     if code:
@@ -111,4 +113,7 @@ def wechat_oauth2(request):
                       'lang': 'zh_CN'}
             resp = requests.get('https://api.weixin.qq.com/sns/userinfo', params=params)
             user = json.loads(resp.content)
+            
 ```
+
+2014-12-18
