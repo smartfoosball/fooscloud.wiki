@@ -6,7 +6,9 @@
 * [gservice_sdk_py](https://github.com/gizwits/gservice_sdk_py)
 
 ##步骤
-###配置gokit。请参考[How To Build Smart FoosBall with GoKit](https://github.com/smartfoosball/foosball-mcu/wiki/How-To-Build-Smart-FoosBall-with-GoKit)
+###配置gokit。
+* 请参考[How To Build Smart FoosBall with GoKit](https://github.com/smartfoosball/foosball-mcu/wiki/How-To-Build-Smart-FoosBall-with-GoKit)
+
 ###通过机智云获取gokit反馈的数据
 * 注册成为[机智云](http://www.gizwits.com)的开发者，依照[步骤](https://github.com/smartfoosball/foosball-mcu/wiki/How-To-Build-Smart-FoosBall-with-GoKit#步骤)配置好gokit产品。
 * 安装[gservice_sdk_py](https://github.com/gizwits/gservice_sdk_py)
@@ -87,8 +89,8 @@ url(r'^wechat/oauth2$', views.wechat_oauth2, name="wechat_oauth2")
 根据下图修改**OAuth网页端授权页面**:
     ![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth1.png)  
     ![api](https://raw.githubusercontent.com/snowleung/snowleung.github.io/master/assets/photos/wechat_oauth2.png)
-* 依照微信文档[网页授权获取用户基本信息](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html),编写代码**用户同意授权**[class BaseWeixinView](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)
-* **拉取用户信息**[def wechat_oauth2](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
+* 依照微信文档[网页授权获取用户基本信息](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html),编写**用户同意授权**代码[BaseWeixinView](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)
+* **拉取用户信息**[wechat_oauth2](https://github.com/smartfoosball/fooscloud/blob/dev/smartfoosball/views.py)部份代碼如下：
 
 ```
 class BaseWeixinView(View):
